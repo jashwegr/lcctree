@@ -1,0 +1,261 @@
+/* Live Choice Consultancy – Digital Visiting Card (mobile-first) */
+
+:root {
+  --navy: #1B2A59;
+  --navy-dark: #121c3d;
+  --crimson: #C81E2B;
+  --crimson-dark: #a21722;
+  --wa: #1FA855;
+  --bg: #ffffff;
+  --soft: #F3F5FA;
+  --text: #1c2233;
+  --muted: #5d6680;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(27, 42, 89, .10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 76px; /* space for sticky bar */
+}
+
+a { color: inherit; }
+ul { list-style: none; }
+
+/* ---------- Expo banner ---------- */
+.expo-banner {
+  background: linear-gradient(90deg, var(--crimson), #e0313e);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: .92rem;
+  line-height: 1.35;
+  padding: 12px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+.pulse {
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); }
+  70%  { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 24px; }
+
+/* ---------- Profile ---------- */
+.profile { text-align: center; padding: 28px 8px 18px; }
+.logo {
+  width: 96px; height: 96px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  border: 1px solid #e4e8f2;
+  padding: 6px;
+}
+.profile h1 {
+  color: var(--navy);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-top: 14px;
+}
+.tagline {
+  color: var(--crimson);
+  font-weight: 700;
+  letter-spacing: .4px;
+  margin-top: 4px;
+}
+.founder { margin-top: 10px; color: var(--text); font-size: 1.02rem; }
+.founder span { color: var(--muted); font-size: .92rem; }
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 6px 0 26px;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.02rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, filter .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.98); }
+.btn .ico { font-size: 1.5rem; line-height: 1; }
+.btn .lbl { display: flex; flex-direction: column; line-height: 1.2; }
+.btn small { font-weight: 500; font-size: .78rem; opacity: .85; margin-top: 2px; }
+
+.btn-navy    { background: var(--navy);    color: #fff; }
+.btn-red     { background: var(--crimson); color: #fff; }
+.btn-wa      { background: var(--wa);      color: #fff; }
+.btn-outline { background: #fff; color: var(--navy); border-color: var(--navy); }
+
+.btn:hover { filter: brightness(1.08); }
+
+/* ---------- Section titles ---------- */
+.section-title {
+  color: var(--navy);
+  font-size: 1.25rem;
+  margin: 4px 0 14px;
+  padding-left: 12px;
+  border-left: 5px solid var(--crimson);
+}
+.section-title.light { color: #fff; border-left-color: #fff; }
+
+/* ---------- Service cards ---------- */
+.card {
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e3e7f1;
+  border-top: 4px solid var(--navy);
+}
+.card:first-of-type { border-top-color: var(--crimson); }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.badge {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  box-shadow: var(--shadow);
+  flex: none;
+}
+.card h3 { color: var(--navy); font-size: 1.02rem; line-height: 1.25; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #cdd4e6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+/* ---------- Inquiry form ---------- */
+.inquiry {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 18px;
+  padding: 20px 16px 22px;
+  margin: 26px 0;
+}
+.inquiry label {
+  display: block;
+  font-size: .88rem;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+.inquiry input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  font-size: 1rem; /* 16px avoids iOS zoom */
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+}
+.inquiry input:focus { outline: none; border-color: var(--crimson); }
+.inquiry input.invalid { border-color: #ff6b76; }
+.form-msg { min-height: 1.3em; margin: 10px 0 4px; font-size: .88rem; color: #ffd3d6; }
+.submit { width: 100%; justify-content: center; margin-top: 6px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  border-top: 3px solid var(--crimson);
+  padding: 22px 8px 6px;
+}
+.footer img { border-radius: 10px; }
+.f-name { color: var(--navy); font-weight: 800; margin-top: 8px; }
+.f-sub { color: var(--crimson); font-weight: 600; font-size: .9rem; margin-bottom: 12px; }
+.footer ul { display: grid; gap: 8px; font-size: .95rem; }
+.footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.copy { color: var(--muted); font-size: .78rem; margin-top: 16px; }
+
+/* ---------- Sticky bottom bar ---------- */
+.sticky-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #dfe4f0;
+  box-shadow: 0 -4px 14px rgba(27, 42, 89, .12);
+}
+.sticky-bar a {
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .95rem;
+  color: #fff;
+  padding: 13px 6px;
+  border-radius: 12px;
+}
+.s-call { background: var(--navy); }
+.s-wa   { background: var(--wa); }
+.s-save { background: var(--crimson); }
+
+/* ---------- Tablet & up ---------- */
+@media (min-width: 640px) {
+  .actions { grid-template-columns: 1fr 1fr; }
+  .profile h1 { font-size: 1.9rem; }
+  .expo-banner { font-size: 1rem; }
+}
+
+@media (min-width: 900px) {
+  body { background: var(--soft); }
+  .wrap {
+    background: #fff;
+    margin: 24px auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding-bottom: 32px;
+  }
+  .sticky-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}

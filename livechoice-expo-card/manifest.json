@@ -1,0 +1,17 @@
+{
+  "name": "Live Choice Consultancy – Risk Management Company",
+  "short_name": "Live Choice",
+  "description": "Digital visiting card of Gaurang Raval, Live Choice Consultancy. GMDC Engineering Expo, Dome A38.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1B2A59",
+  "icons": [
+    {
+      "src": "assets/images/lc-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
